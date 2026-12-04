@@ -1,0 +1,7 @@
+anthropic
+requests
+gTTS
+moviepy<2
+feedparser
+pytrends
+schedule
