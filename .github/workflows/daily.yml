@@ -13,6 +13,8 @@ jobs:
           python-version: "3.11"
       - name: Install FFmpeg aur ImageMagick
         run: sudo apt-get update && sudo apt-get install -y ffmpeg imagemagick
+      - name: ImageMagick policy fix
+        run: sudo sed -i 's/rights="none" pattern="@\*"/rights="read|write" pattern="@*"/' /etc/ImageMagick-6/policy.xml || true
       - run: pip install -r requirements.txt
       - run: mkdir -p output && python main.py
         env:
