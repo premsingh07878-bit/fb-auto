@@ -14,7 +14,9 @@ jobs:
       - name: Install FFmpeg aur ImageMagick
         run: sudo apt-get update && sudo apt-get install -y ffmpeg imagemagick
       - name: ImageMagick policy fix
-        run: sudo sed -i 's/rights="none" pattern="@\*"/rights="read|write" pattern="@*"/' /etc/ImageMagick-6/policy.xml || true
+        run: |
+          sudo find /etc /usr -name policy.xml 2>/dev/null | grep -i magick | xargs -r sudo sed -i 's/rights="none"/rights="read|write"/g'
+          grep -r 'rights=' /etc/ImageMagick* || true
       - run: pip install -r requirements.txt
       - run: mkdir -p output && python main.py
         env:
